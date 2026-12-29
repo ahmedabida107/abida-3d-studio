@@ -851,9 +851,16 @@ footer {
 .price-amount {
   margin: 0 0 6px;
   font-family: var(--font-serif);
-  font-size: 2.05rem;
+  font-size: 2.15rem;
   line-height: 1.1;
   color: var(--ink);
+}
+
+.price-unit {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  font-weight: 400;
 }
 
 .price-timeline {

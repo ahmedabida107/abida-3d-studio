@@ -105,10 +105,11 @@
     if (e.key === 'Escape' && modal && !modal.hidden) closeModal();
   });
 
-  // 5. Interactive 4K Runtime, Budget & Render-Window Estimator
+  // 5. Interactive Per-Minute & Short-Form Calculator ($80 Flat Short / $30+ per finished min)
   const minutesSlider = document.getElementById('est-minutes');
   const minutesDisplay = document.getElementById('est-minutes-display');
   const presetBtns = document.querySelectorAll('.preset-btn');
+  const densityGroup = document.getElementById('est-density-group');
   const densityBtns = document.querySelectorAll('#est-density .seg-btn');
   const resBtns = document.querySelectorAll('#est-resolution .seg-btn');
   const addonInputs = document.querySelectorAll('.addon-check input');
@@ -120,46 +121,46 @@
   const applyEstBtn = document.getElementById('apply-estimate-btn');
 
   const estimatorState = {
-    minutes: 12,
-    density: 'heavy3d',
-    resolution: '4k',
+    minutes: 10,
+    density: 'hybrid',
+    resolution: '1080p',
   };
 
-  const densityConfig = {
-    hybrid: { label: 'Hybrid Editorial', perMin: 115, minFloor: 240, daysPerMin: 0.42 },
-    heavy3d: { label: 'Heavy 3D Documentary', perMin: 165, minFloor: 320, daysPerMin: 0.62 },
-    full3d: { label: 'Full Cinema 3D', perMin: 245, minFloor: 450, daysPerMin: 0.88 },
+  const tierRates = {
+    hybrid: { label: 'Hybrid Documentary', hd: 30, uhd4k: 38, daysPerMin: 0.35 },
+    heavy3d: { label: 'Heavy 3D Documentary', hd: 45, uhd4k: 55, daysPerMin: 0.52 },
+    full3d: { label: 'Full Cinema 3D', hd: 70, uhd4k: 85, daysPerMin: 0.72 },
   };
 
   let lastEstimateSummary = '';
 
   function formatUSD(n) {
-    const rounded = Math.round(n / 50) * 50;
-    return '$' + rounded.toLocaleString('en-US');
+    return '$' + Math.round(n).toLocaleString('en-US');
   }
 
   function recalcEstimate() {
     if (!minutesSlider) return;
-    const mins = parseInt(minutesSlider.value, 10) || 1;
+    const mins = parseInt(minutesSlider.value, 10) || 0;
     estimatorState.minutes = mins;
+    const isShort = mins === 0;
+
     if (minutesDisplay) {
-      minutesDisplay.textContent = mins === 1 ? '1 minute' : `${mins} minutes`;
+      if (isShort) {
+        minutesDisplay.textContent = 'Short-Form (< 60 sec · Flat Rate)';
+      } else {
+        const words = (mins * 150).toLocaleString('en-US');
+        minutesDisplay.textContent = `${mins} min (~${words} script words)`;
+      }
+    }
+
+    if (densityGroup) {
+      densityGroup.style.opacity = isShort ? '0.45' : '1';
+      densityGroup.style.pointerEvents = isShort ? 'none' : 'auto';
     }
 
     presetBtns.forEach((b) => {
       b.classList.toggle('is-active', parseInt(b.getAttribute('data-mins'), 10) === mins);
     });
-
-    const dCfg = densityConfig[estimatorState.density] || densityConfig.heavy3d;
-    const resMult = estimatorState.resolution === '4k' ? 1.18 : 1.0;
-
-    // Slight volume efficiency curve for very long documentaries (20-60 min)
-    let effectiveMins = mins;
-    if (mins > 20) {
-      effectiveMins = 20 + (mins - 20) * 0.82;
-    }
-
-    let baseCost = Math.max(dCfg.minFloor, effectiveMins * dCfg.perMin) * resMult;
 
     let addonCost = 0;
     let addonDays = 0;
@@ -173,36 +174,65 @@
       }
     });
 
-    const low = baseCost * 0.9 + addonCost;
-    const high = baseCost * 1.18 + addonCost;
+    const is4k = estimatorState.resolution === '4k';
+    const resLabel = is4k ? '4K Cinema UHD' : '1080p Full HD';
 
-    // Production + realistic 4K Cycles render days
-    const renderFactor = estimatorState.resolution === '4k' ? 1.0 : 0.35;
-    const rawRenderDays = Math.max(0.5, mins * (estimatorState.density === 'full3d' ? 0.32 : 0.22) * renderFactor);
-    const editDays = Math.max(1.5, mins * dCfg.daysPerMin * 0.72);
-    const totalLow = Math.max(2, Math.round(editDays + rawRenderDays * 0.85 + addonDays));
+    if (isShort) {
+      const total = 80 + addonCost;
+      const totalLow = 1 + addonDays;
+      const totalHigh = 2 + addonDays;
+      const priceText = formatUSD(total);
+      const turnText = `${totalLow} – ${totalHigh} days`;
+      const renderText = is4k ? '~3 – 6 hours 4K Cycles rendering' : '~1 – 2 hours 1080p rendering';
+
+      if (outPrice) outPrice.textContent = priceText;
+      if (outSub) outSub.textContent = `Short-Form (< 60s) · $80 Flat Rate · ${resLabel}`;
+      if (outDays) outDays.textContent = turnText;
+      if (outRender) outRender.textContent = renderText;
+
+      lastEstimateSummary =
+        `Quote from Studio Calculator:\n` +
+        `- Format: Short-Form Video (under 60 seconds, $80 flat)\n` +
+        `- Resolution: ${resLabel}\n` +
+        `- Add-ons: ${selectedAddons.length ? selectedAddons.join(', ') : 'None'}\n` +
+        `- Total Quote: ${priceText}\n` +
+        `- Estimated Turnaround: ${turnText}`;
+      return;
+    }
+
+    const tier = tierRates[estimatorState.density] || tierRates.hybrid;
+    const perMinRate = is4k ? tier.uhd4k : tier.hd;
+    const videoBase = Math.max(80, mins * perMinRate);
+    const total = videoBase + addonCost;
+
+    // Realistic production + multi-day 4K Cycles render days
+    const renderFactor = is4k ? 1.0 : 0.3;
+    const rawRenderDays = Math.max(
+      0.5,
+      mins * (estimatorState.density === 'full3d' ? 0.28 : estimatorState.density === 'heavy3d' ? 0.22 : 0.16) * renderFactor
+    );
+    const editDays = Math.max(2, mins * tier.daysPerMin * 0.72);
+    const totalLow = Math.max(3, Math.round(editDays + rawRenderDays * 0.85 + addonDays));
     const totalHigh = Math.max(totalLow + 2, Math.round((editDays + rawRenderDays) * 1.2 + addonDays));
 
-    const resLabel = estimatorState.resolution === '4k' ? '4K Cinema UHD' : '1080p Full HD';
-    const priceText = `${formatUSD(low)} – ${formatUSD(high)}`;
+    const priceText = formatUSD(total);
     const turnText = `${totalLow} – ${totalHigh} days`;
-    const renderText =
-      estimatorState.resolution === '4k'
-        ? `~${rawRenderDays.toFixed(1)} – ${(rawRenderDays * 1.35).toFixed(1)} days dedicated 4K Cycles rendering`
-        : `~${Math.max(0.5, rawRenderDays).toFixed(1)} days 1080p rendering`;
+    const renderText = is4k
+      ? `~${rawRenderDays.toFixed(1)} – ${(rawRenderDays * 1.35).toFixed(1)} days dedicated 4K Cycles rendering`
+      : `~${Math.max(0.5, rawRenderDays).toFixed(1)} days 1080p rendering`;
 
     if (outPrice) outPrice.textContent = priceText;
-    if (outSub) outSub.textContent = `~${mins} min · ${dCfg.label} · ${resLabel}`;
+    if (outSub) outSub.textContent = `${mins} min × $${perMinRate}/min · ${tier.label} · ${resLabel}`;
     if (outDays) outDays.textContent = turnText;
     if (outRender) outRender.textContent = renderText;
 
     lastEstimateSummary =
-      `Estimated Scope from Studio Calculator:\n` +
-      `- Target Runtime: ${mins} minute(s)\n` +
-      `- Visual Style: ${dCfg.label}\n` +
+      `Quote from Studio Calculator:\n` +
+      `- Target Runtime: ${mins} minute(s) (~${(mins * 150).toLocaleString('en-US')} script words)\n` +
+      `- Visual Tier: ${tier.label} ($${perMinRate}/min)\n` +
       `- Resolution: ${resLabel}\n` +
       `- Add-ons: ${selectedAddons.length ? selectedAddons.join(', ') : 'None'}\n` +
-      `- Ballpark Investment: ${priceText}\n` +
+      `- Total Quote: ${priceText}\n` +
       `- Estimated Turnaround: ${turnText} (${renderText})`;
   }
 
@@ -213,7 +243,7 @@
   presetBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       if (!minutesSlider) return;
-      minutesSlider.value = btn.getAttribute('data-mins') || '12';
+      minutesSlider.value = btn.getAttribute('data-mins') || '10';
       recalcEstimate();
     });
   });
@@ -222,7 +252,7 @@
     btn.addEventListener('click', () => {
       densityBtns.forEach((b) => b.classList.remove('is-active'));
       btn.classList.add('is-active');
-      estimatorState.density = btn.getAttribute('data-density') || 'heavy3d';
+      estimatorState.density = btn.getAttribute('data-density') || 'hybrid';
       recalcEstimate();
     });
   });
@@ -231,7 +261,7 @@
     btn.addEventListener('click', () => {
       resBtns.forEach((b) => b.classList.remove('is-active'));
       btn.classList.add('is-active');
-      estimatorState.resolution = btn.getAttribute('data-res') || '4k';
+      estimatorState.resolution = btn.getAttribute('data-res') || '1080p';
       recalcEstimate();
     });
   });
@@ -252,7 +282,7 @@
 
   if (applyEstBtn) {
     applyEstBtn.addEventListener('click', () => {
-      if (packageSelect) packageSelect.value = 'Custom Calculator Estimate';
+      if (packageSelect) packageSelect.value = 'Custom Calculator Quote';
       if (notesInput) notesInput.value = lastEstimateSummary;
       const sampleSec = document.getElementById('sample');
       if (sampleSec) sampleSec.scrollIntoView({ behavior: 'smooth' });
