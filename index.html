@@ -3,385 +3,730 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Abida 3D — Bespoke Blender Motion Design for YouTube Documentaries &amp; Tech Brands</title>
+  <title>ABIDA STUDIO — 3D Motion Design, Blender Cinema &amp; Full Documentary Production</title>
   <meta
     name="description"
-    content="Hand-directed 3D motion design crafted in Blender for YouTube documentary channels, finance breakdowns, and tech explainers. Request a free 15-second custom sample."
+    content="Bespoke Blender 3D worlds, archival real footage, and broadcast motion design for YouTube documentaries, tech launches, and feature films. 4K studio delivery from 30s hooks to 60-minute documentaries."
   />
-  <meta property="og:title" content="Abida 3D — Bespoke Blender Motion Design Studio" />
+  <meta property="og:title" content="ABIDA STUDIO — 3D Motion Design &amp; Full Documentary Production" />
   <meta
     property="og:description"
-    content="Zero-repetition 3D motion graphics crafted in Blender for documentary creators and tech brands. 16:9 YouTube Masters, 9:16 Reels, and 3D Thumbnails."
+    content="Real footage, broadcast motion graphics, and custom Blender 3D crafted into one seamless 4K film. Explore the live interactive 3D studio viewport and 4K production estimator."
   />
   <meta property="og:image" content="assets/hero-studio.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"
+      }
+    }
+  </script>
 </head>
 <body>
-  <header class="site-header">
+  <!-- Real-Time Interactive 3D WebGL Canvas (Blender Cinema Viewport) -->
+  <canvas id="studio-webgl" aria-hidden="true"></canvas>
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="vignette-overlay" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="site-header">
     <div class="container nav-inner">
       <a href="#top" class="brand" aria-label="Abida 3D Studio Home">
-        <span class="brand-mark">ABIDA 3D</span>
-        <span class="brand-tag">Blender Motion Studio</span>
+        <span class="brand-mark">ABIDA<span class="brand-accent">.3D</span></span>
+        <span class="brand-tag">Cinema &amp; Motion Studio</span>
       </a>
+
       <nav aria-label="Primary navigation">
         <ul class="nav-links">
-          <li><a href="#work">Selected Work</a></li>
-          <li><a href="#process">Process</a></li>
-          <li><a href="#pricing">Pricing</a></li>
-          <li><a href="#sample">Contact</a></li>
+          <li><a href="#work">Showreel</a></li>
+          <li><a href="#capabilities">Capabilities</a></li>
+          <li><a href="#pricing">Pricing &amp; Runtime</a></li>
+          <li><a href="#estimator">4K Estimator</a></li>
+          <li><a href="#sample">Start Project</a></li>
         </ul>
       </nav>
-      <a href="#sample" class="btn btn-primary btn-sm" id="nav-cta">Free 15s Sample</a>
+
+      <div class="nav-right">
+        <a href="#sample" class="btn btn-primary btn-sm" id="nav-cta">Free 15s Sample</a>
+      </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero -->
-    <section class="hero" style="border-top: none;">
-      <div class="container">
-        <div class="hero-top">
-          <p class="hero-eyebrow">Ahmed Abida · 3D Motion Designer &amp; Visual Director</p>
-          <h1>Cinematic <em>3D motion design</em> for YouTube documentaries &amp; tech brands.</h1>
-          <p class="hero-lead">
-            I craft bespoke, non-repetitive Blender 3D documentary scenes, financial data
-            visualizations, and sharp tech explainers—custom-built around every beat of your
-            script so viewers stay watching to the end.
+    <!-- HERO: Live 3D Viewport + Cinema Typography -->
+    <section class="hero" id="hero">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="hero-kicker reveal-up">AHMED ABIDA · BLENDER 3D · MOTION DESIGN · REAL FOOTAGE</p>
+
+          <h1 class="hero-title">
+            <span class="line-mask"><span class="line-inner">We craft <em>cinema-grade</em></span></span>
+            <span class="line-mask"><span class="line-inner">3D documentaries &amp;</span></span>
+            <span class="line-mask"><span class="line-inner">visual films.</span></span>
+          </h1>
+
+          <p class="hero-lead reveal-up">
+            Full-spectrum video production combining <strong>custom Blender 3D worlds</strong>,
+            <strong>real archival footage</strong>, and <strong>broadcast motion graphics</strong>—directed
+            to any style, any genre, and any runtime from 30-second hooks to 60-minute 4K features.
           </p>
-          <div class="hero-actions">
-            <a href="#sample" class="btn btn-primary" id="hero-sample-cta">Request a Free 15s Custom Sample</a>
-            <a href="#work" class="btn btn-secondary" id="hero-work-cta">Watch Selected Work</a>
-            <span class="hero-note">Dedicated 1-on-1 studio · Remote worldwide</span>
+
+          <div class="hero-actions reveal-up">
+            <a href="#sample" class="btn btn-primary" id="hero-sample-cta">Request Free 15s Custom Sample</a>
+            <a href="#estimator" class="btn btn-secondary" id="hero-estimator-cta">Estimate Runtime &amp; Price</a>
+          </div>
+
+          <div class="hero-specs reveal-up" aria-label="Studio Production Specifications">
+            <div class="spec-item">
+              <span class="spec-val">4K UHD</span>
+              <span class="spec-key">Blender Cycles Mastering</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-val">30s – 60m+</span>
+              <span class="spec-key">Shorts to Feature Docs</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-val">100% Custom</span>
+              <span class="spec-key">Zero Recycled Templates</span>
+            </div>
           </div>
         </div>
 
-        <figure class="hero-stage">
-          <img
-            src="assets/hero-studio.jpg"
-            alt="Isometric 3D Blender architectural diorama of a Wall Street glass tower and forensic evidence map table lit in warm amber rim light"
-          />
-          <figcaption class="hero-stage-bar">
-            <span>CRAFT // BLENDER 3D · CINEMA LIGHTING · CUSTOM MOTION GRAPHICS</span>
-            <div class="stage-metrics">
-              <span><strong>3</strong> Original YouTube Channels</span>
-              <span><strong>0%</strong> Recycled Stock Templates</span>
-              <span><strong>16:9 + 9:16</strong> Full Delivery</span>
+        <!-- Live Interactive Blender Viewport HUD Controller -->
+        <aside class="viewport-hud reveal-up" aria-label="Interactive 3D Viewport Controls">
+          <div class="hud-top">
+            <span class="hud-label">LIVE 3D VIEWPORT // DRAG OR SCROLL</span>
+            <span class="hud-fps" id="hud-fps">60 FPS · WEBGL</span>
+          </div>
+
+          <div class="hud-shader-group" role="group" aria-label="3D Shading Mode">
+            <button type="button" class="shader-btn is-active" data-shader="cycles" id="shader-cycles">
+              <span class="shader-swatch swatch-cycles" aria-hidden="true"></span>
+              <span>Cycles 4K</span>
+            </button>
+            <button type="button" class="shader-btn" data-shader="clay" id="shader-clay">
+              <span class="shader-swatch swatch-clay" aria-hidden="true"></span>
+              <span>Studio Clay</span>
+            </button>
+            <button type="button" class="shader-btn" data-shader="wireframe" id="shader-wireframe">
+              <span class="shader-swatch swatch-wire" aria-hidden="true"></span>
+              <span>Wireframe</span>
+            </button>
+          </div>
+
+          <div class="hud-meta">
+            <span>CAM: <strong>50mm ANAMORPHIC</strong></span>
+            <span>SCENE: <strong id="hud-scene-name">HERO MONOLITH</strong></span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Studio Showcase Banner -->
+      <div class="container">
+        <figure class="studio-frame reveal-up">
+          <div class="studio-frame-media">
+            <img
+              src="assets/hero-studio.jpg"
+              alt="Custom Blender 3D isometric diorama of a Wall Street glass tower and forensic investigation map table lit with warm cinema lighting"
+            />
+            <div class="studio-frame-caption">
+              <span>COMPOSITE // BLENDER 3D + ARCHIVAL FOOTAGE + MOTION DESIGN</span>
+              <span>16:9 YOUTUBE MASTERS · 9:16 VERTICAL CUTS · 3D THUMBNAILS</span>
             </div>
-          </figcaption>
+          </div>
         </figure>
       </div>
     </section>
 
-    <!-- Selected Work -->
-    <section id="work">
+    <!-- SELECTED WORK / INTERACTIVE 3D SHOWREEL -->
+    <section class="section" id="work">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal-up">
           <div>
-            <p class="section-label">Selected Work</p>
-            <h2 class="section-title">Built for high retention.</h2>
+            <p class="section-label">01 / Selected Productions</p>
+            <h2 class="section-title">Real footage meets custom <em>Blender 3D</em>.</h2>
           </div>
-          <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
-            <button class="filter-btn is-active" data-filter="all" type="button">All Work</button>
-            <button class="filter-btn" data-filter="business" type="button">Business &amp; Finance</button>
+          <div class="filter-bar" role="tablist" aria-label="Filter productions by genre">
+            <button class="filter-btn is-active" data-filter="all" type="button">All Genres</button>
+            <button class="filter-btn" data-filter="business" type="button">Corporate &amp; Finance</button>
             <button class="filter-btn" data-filter="crime" type="button">Crime &amp; Cyber</button>
-            <button class="filter-btn" data-filter="tech" type="button">Tech &amp; Motion</button>
+            <button class="filter-btn" data-filter="tech" type="button">Tech &amp; UI Motion</button>
           </div>
         </div>
 
         <div class="work-grid" id="work-grid">
-          <!-- Project 1: INSOLVENT -->
-          <article class="work-card" data-category="business">
-            <div class="video-shell" data-youtube-id="SLlTvOou7v4">
-              <button class="video-poster" type="button" aria-label="Play Lehman Brothers Documentary">
-                <img
-                  src="https://i.ytimg.com/vi/SLlTvOou7v4/hqdefault.jpg"
-                  alt="Lehman Brothers corporate collapse 3D documentary thumbnail"
-                  loading="lazy"
-                />
-                <span class="play-trigger" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                </span>
-                <span class="video-badge">LONG-FORM · 16:9</span>
-              </button>
-            </div>
+          <!-- Project 1 -->
+          <article class="work-card tilt-card reveal-up" data-category="business">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <button
+              class="video-trigger"
+              type="button"
+              data-youtube-id="SLlTvOou7v4"
+              data-title="Lehman Brothers: The Weekend Wall Street Let a Giant Die"
+              data-channel="INSOLVENT"
+              data-channel-url="https://youtube.com/@insolvent108"
+              data-aspect="16:9"
+              aria-label="Watch Lehman Brothers Documentary"
+            >
+              <img
+                src="https://i.ytimg.com/vi/SLlTvOou7v4/hqdefault.jpg"
+                alt="Lehman Brothers corporate collapse 3D documentary thumbnail"
+                loading="lazy"
+              />
+              <span class="play-ring" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+              </span>
+              <span class="video-tag">DOCUMENTARY · 16:9 · 4K</span>
+            </button>
             <div class="work-body">
               <div class="work-meta">
-                <span>Business Documentary</span>
+                <span>Corporate Collapse</span>
                 <a class="channel-link" href="https://youtube.com/@insolvent108" target="_blank" rel="noopener">INSOLVENT ↗</a>
               </div>
               <h3>Lehman Brothers: The Weekend Wall Street Let a Giant Die</h3>
-              <p>Corporate collapse breakdown featuring custom Blender 3D scenes, financial data storytelling, and dramatic visual pacing.</p>
+              <p>Archival newsroom footage fused with bespoke Blender 3D trading floors, kinetic financial charts, and dramatic camera choreography.</p>
+              <div class="layer-tags">
+                <span>Blender 3D</span>
+                <span>Real Footage</span>
+                <span>Motion Graphics</span>
+              </div>
             </div>
           </article>
 
-          <!-- Project 2: VERION STORY Short -->
-          <article class="work-card" data-category="crime">
-            <div class="video-shell" data-youtube-id="TX7sdIdqvZ0">
-              <button class="video-poster" type="button" aria-label="Play Ransomware Negotiator Short">
-                <img
-                  src="https://i.ytimg.com/vi/TX7sdIdqvZ0/hqdefault.jpg"
-                  alt="The Ransomware Negotiator Who Secretly Worked for Hackers thumbnail"
-                  loading="lazy"
-                />
-                <span class="play-trigger" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                </span>
-                <span class="video-badge">SHORT / REEL · 9:16</span>
-              </button>
-            </div>
+          <!-- Project 2 -->
+          <article class="work-card tilt-card reveal-up" data-category="crime">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <button
+              class="video-trigger"
+              type="button"
+              data-youtube-id="TX7sdIdqvZ0"
+              data-title="The Ransomware Negotiator Who Secretly Worked for Hackers"
+              data-channel="VERION STORY"
+              data-channel-url="https://youtube.com/@verion.st0ry"
+              data-aspect="9:16"
+              aria-label="Watch Ransomware Negotiator Short"
+            >
+              <img
+                src="https://i.ytimg.com/vi/TX7sdIdqvZ0/hqdefault.jpg"
+                alt="The Ransomware Negotiator Who Secretly Worked for Hackers thumbnail"
+                loading="lazy"
+              />
+              <span class="play-ring" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+              </span>
+              <span class="video-tag">SHORT / REEL · 9:16</span>
+            </button>
             <div class="work-body">
               <div class="work-meta">
                 <span>Cybercrime · True Story</span>
                 <a class="channel-link" href="https://youtube.com/@verion.st0ry" target="_blank" rel="noopener">VERION STORY ↗</a>
               </div>
               <h3>The Ransomware Negotiator Who Secretly Worked for Hackers</h3>
-              <p>High-retention vertical documentary cut engineered for YouTube Shorts, Instagram Reels, and TikTok discovery.</p>
+              <p>High-retention vertical documentary cut combining custom dark-room 3D visuals, forensic UI motion, and rapid hook pacing.</p>
+              <div class="layer-tags">
+                <span>Blender 3D</span>
+                <span>Kinetic HUD</span>
+                <span>9:16 Master</span>
+              </div>
             </div>
           </article>
 
-          <!-- Project 3: Just The Fix Visual Breakdown -->
-          <article class="work-card" data-category="tech">
-            <div class="video-shell" data-youtube-id="B5vdMG5QbLw">
-              <button class="video-poster" type="button" aria-label="Play C Drive Full Visual Breakdown">
-                <img
-                  src="https://i.ytimg.com/vi/B5vdMG5QbLw/hqdefault.jpg"
-                  alt="C: Drive Full for No Reason? Visual Breakdown thumbnail"
-                  loading="lazy"
-                />
-                <span class="play-trigger" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                </span>
-                <span class="video-badge">TECH VISUALS · 16:9</span>
-              </button>
-            </div>
+          <!-- Project 3 -->
+          <article class="work-card tilt-card reveal-up" data-category="tech">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <button
+              class="video-trigger"
+              type="button"
+              data-youtube-id="B5vdMG5QbLw"
+              data-title="C: Drive Full for No Reason? This Shows You Exactly Why"
+              data-channel="Just The Fix"
+              data-channel-url="https://youtube.com/@justthefixxx"
+              data-aspect="16:9"
+              aria-label="Watch C Drive Full Visual Breakdown"
+            >
+              <img
+                src="https://i.ytimg.com/vi/B5vdMG5QbLw/hqdefault.jpg"
+                alt="C: Drive Full for No Reason? Visual Breakdown thumbnail"
+                loading="lazy"
+              />
+              <span class="play-ring" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+              </span>
+              <span class="video-tag">TECH EXPLAINER · 16:9</span>
+            </button>
             <div class="work-body">
               <div class="work-meta">
                 <span>Software &amp; UI Motion</span>
                 <a class="channel-link" href="https://youtube.com/@justthefixxx" target="_blank" rel="noopener">Just The Fix ↗</a>
               </div>
               <h3>C: Drive Full for No Reason? This Shows You Exactly Why</h3>
-              <p>Crisp UI animation, dynamic callouts, and high-clarity pacing built to keep tech audiences engaged without visual clutter.</p>
+              <p>Precision UI animation, clean 3D metaphors, and razor-sharp callouts built to make complex software instantly clear.</p>
+              <div class="layer-tags">
+                <span>3D Metaphors</span>
+                <span>UI Motion</span>
+                <span>Clean Pacing</span>
+              </div>
             </div>
           </article>
 
-          <!-- Project 4: VERION STORY Long-Form -->
-          <article class="work-card" data-category="crime">
-            <div class="video-shell" data-youtube-id="fHO5KoF0b7E">
-              <button class="video-poster" type="button" aria-label="Play Zygmunt Adamski Unsolved Case">
-                <img
-                  src="https://i.ytimg.com/vi/fHO5KoF0b7E/hqdefault.jpg"
-                  alt="He left home for bread. He ended up on a coal pile documentary thumbnail"
-                  loading="lazy"
-                />
-                <span class="play-trigger" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                </span>
-                <span class="video-badge">DOCUMENTARY · 16:9</span>
-              </button>
-            </div>
+          <!-- Project 4 -->
+          <article class="work-card tilt-card reveal-up" data-category="crime">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <button
+              class="video-trigger"
+              type="button"
+              data-youtube-id="fHO5KoF0b7E"
+              data-title="He Left Home for Bread. He Ended Up on a Coal Pile."
+              data-channel="VERION STORY"
+              data-channel-url="https://youtube.com/@verion.st0ry"
+              data-aspect="16:9"
+              aria-label="Watch Zygmunt Adamski Mystery Documentary"
+            >
+              <img
+                src="https://i.ytimg.com/vi/fHO5KoF0b7E/hqdefault.jpg"
+                alt="He Left Home for Bread. He Ended Up on a Coal Pile documentary thumbnail"
+                loading="lazy"
+              />
+              <span class="play-ring" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+              </span>
+              <span class="video-tag">FULL DOCUMENTARY · 16:9</span>
+            </button>
             <div class="work-body">
               <div class="work-meta">
-                <span>Mystery Documentary</span>
+                <span>Mystery &amp; Forensics</span>
                 <a class="channel-link" href="https://youtube.com/@verion.st0ry" target="_blank" rel="noopener">VERION STORY ↗</a>
               </div>
               <h3>He Left Home for Bread. He Ended Up on a Coal Pile.</h3>
-              <p>Atmospheric mystery storytelling with bespoke location maps, timeline reconstructions, and dark cinema lighting.</p>
+              <p>Moody 3D case-file reconstructions, animated geographic maps, archival imagery, and cinema-grade atmospheric lighting.</p>
+              <div class="layer-tags">
+                <span>3D Reconstruction</span>
+                <span>Real Footage</span>
+                <span>Map Motion</span>
+              </div>
             </div>
           </article>
 
-          <!-- Project 5: Just The Fix Explainer -->
-          <article class="work-card" data-category="tech">
-            <div class="video-shell" data-youtube-id="yiaL-tb4YT8">
-              <button class="video-poster" type="button" aria-label="Play Offline File Converter Tech Explainer">
-                <img
-                  src="https://i.ytimg.com/vi/yiaL-tb4YT8/hqdefault.jpg"
-                  alt="I Replaced Every Online File Converter With This Free App thumbnail"
-                  loading="lazy"
-                />
-                <span class="play-trigger" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                </span>
-                <span class="video-badge">TECH EXPLAINER · 16:9</span>
-              </button>
-            </div>
+          <!-- Project 5 -->
+          <article class="work-card tilt-card reveal-up" data-category="tech">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <button
+              class="video-trigger"
+              type="button"
+              data-youtube-id="yiaL-tb4YT8"
+              data-title="I Replaced Every Online File Converter With This Free App"
+              data-channel="Just The Fix"
+              data-channel-url="https://youtube.com/@justthefixxx"
+              data-aspect="16:9"
+              aria-label="Watch Tech Product Explainer"
+            >
+              <img
+                src="https://i.ytimg.com/vi/yiaL-tb4YT8/hqdefault.jpg"
+                alt="I Replaced Every Online File Converter With This Free App thumbnail"
+                loading="lazy"
+              />
+              <span class="play-ring" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+              </span>
+              <span class="video-tag">SAAS &amp; PRODUCT · 16:9</span>
+            </button>
             <div class="work-body">
               <div class="work-meta">
-                <span>SaaS &amp; Software</span>
+                <span>Product Demo Style</span>
                 <a class="channel-link" href="https://youtube.com/@justthefixxx" target="_blank" rel="noopener">Just The Fix ↗</a>
               </div>
               <h3>I Replaced Every Online File Converter With This Free App</h3>
-              <p>Clean UI callouts, zero-fluff pacing, and sharp visual clarity tailored for software demos and AI product launches.</p>
+              <p>High-clarity software storytelling built for SaaS demos, AI product launches, and Product Hunt feature reels.</p>
+              <div class="layer-tags">
+                <span>SaaS Visuals</span>
+                <span>Motion Graphics</span>
+                <span>Sound Sync</span>
+              </div>
             </div>
           </article>
 
-          <!-- Project 6: INSOLVENT Short -->
-          <article class="work-card" data-category="business">
-            <div class="video-shell" data-youtube-id="isGfseEhYzc">
-              <button class="video-poster" type="button" aria-label="Play Lehman Brothers Vertical Short">
-                <img
-                  src="https://i.ytimg.com/vi/isGfseEhYzc/hqdefault.jpg"
-                  alt="Lehman Brothers 9:16 vertical reel thumbnail"
-                  loading="lazy"
-                />
-                <span class="play-trigger" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                </span>
-                <span class="video-badge">FINANCE REEL · 9:16</span>
-              </button>
-            </div>
+          <!-- Project 6 -->
+          <article class="work-card tilt-card reveal-up" data-category="business">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <button
+              class="video-trigger"
+              type="button"
+              data-youtube-id="isGfseEhYzc"
+              data-title="Wall Street Collapse — 60-Second Vertical Cut"
+              data-channel="INSOLVENT"
+              data-channel-url="https://youtube.com/@insolvent108"
+              data-aspect="9:16"
+              aria-label="Watch Wall Street Collapse Vertical Reel"
+            >
+              <img
+                src="https://i.ytimg.com/vi/isGfseEhYzc/hqdefault.jpg"
+                alt="Wall Street Collapse 60-Second Vertical Cut thumbnail"
+                loading="lazy"
+              />
+              <span class="play-ring" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+              </span>
+              <span class="video-tag">FINANCE REEL · 9:16</span>
+            </button>
             <div class="work-body">
               <div class="work-meta">
-                <span>Vertical Cut</span>
+                <span>Short-Form Acquisition</span>
                 <a class="channel-link" href="https://youtube.com/@insolvent108" target="_blank" rel="noopener">INSOLVENT ↗</a>
               </div>
               <h3>Wall Street Collapse — 60-Second Vertical Cut</h3>
-              <p>Punchy vertical motion design cut designed to hook cold viewers on Shorts &amp; Reels and drive clicks to the full documentary.</p>
+              <p>Bespoke vertical re-framing blending archival footage with punchy 3D financial graphics to pull viewers into full episodes.</p>
+              <div class="layer-tags">
+                <span>Blender 3D</span>
+                <span>Archival Clips</span>
+                <span>Reels / Shorts</span>
+              </div>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Process -->
-    <section id="process">
+    <!-- CAPABILITIES: EVERYTHING WE BUILD -->
+    <section class="section" id="capabilities">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal-up">
           <div>
-            <p class="section-label">How It Works</p>
-            <h2 class="section-title">Bespoke studio craft, built to schedule.</h2>
+            <p class="section-label">02 / Full Production Craft</p>
+            <h2 class="section-title">Any style. Any genre. <em>Built from scratch.</em></h2>
           </div>
           <p class="section-desc">
-            Every scene is directed specifically for your story—combining custom Blender 3D
-            cinematography with reliable weekly delivery.
+            We don't just drop isolated 3D clips on a timeline. We direct complete, seamless films
+            blending real-world footage, bespoke Blender 3D, and editorial motion design—plus any
+            custom visual element your script demands.
           </p>
         </div>
 
-        <div class="process-grid">
-          <div class="process-step">
-            <span class="step-num">01 / SCRIPT &amp; VISUAL HOOK</span>
-            <h3>Every beat gets its own visual</h3>
+        <div class="cap-grid">
+          <article class="cap-card reveal-up">
+            <span class="cap-index">01 // BLENDER 3D WORLDS</span>
+            <h3>Bespoke 3D Environments &amp; Reconstructions</h3>
             <p>
-              Send your script or voiceover. I map every key reveal, stat, location, and timeline
-              into original 3D scenes—starting with an unskippable first 30 seconds.
+              Hand-directed 3D crime scenes, architectural dioramas, isometric cities, product
+              reveals, and realistic camera rigs rendered in Cycles up to 4K UHD.
             </p>
-          </div>
-          <div class="process-step">
-            <span class="step-num">02 / BESPOKE BLENDER 3D</span>
-            <h3>Zero recycled stock templates</h3>
+          </article>
+
+          <article class="cap-card reveal-up">
+            <span class="cap-index">02 // REAL ARCHIVAL FOOTAGE</span>
+            <h3>Seamless Documentary Integration</h3>
             <p>
-              Custom 3D camera moves, animated documents, financial charts, maps, and UI breakdowns
-              crafted in Blender with consistent color grading and sound design.
+              Real-world B-roll, newsroom broadcasts, press archives, and documentary clips
+              color-matched and seamlessly woven into our 3D scenes so every cut feels like cinema.
             </p>
-          </div>
-          <div class="process-step">
-            <span class="step-num">03 / MULTI-PLATFORM PACK</span>
-            <h3>Ready to publish everywhere</h3>
+          </article>
+
+          <article class="cap-card reveal-up">
+            <span class="cap-index">03 // BROADCAST MOTION DESIGN</span>
+            <h3>Editorial Maps, Data &amp; Kinetic UI</h3>
             <p>
-              Every full video can include native 9:16 vertical cuts for Shorts/Reels/TikTok plus
-              high-contrast 3D Thumbnail renders ready for YouTube Test &amp; Compare.
+              Animated financial timelines, satellite maps, document evidence callouts, software UI
+              walkthroughs, and sharp typography engineered for maximum retention.
             </p>
+          </article>
+
+          <article class="cap-card reveal-up">
+            <span class="cap-index">04 // END-TO-END &amp; ON DEMAND</span>
+            <h3>Complete Videos — Any Format, Any Add-On</h3>
+            <p>
+              Need custom 3D assets, sound design &amp; SFX mixing, color grading, custom voiceover
+              production, 9:16 social cutdowns, or 3D thumbnails? Everything is modular and tailored
+              to your exact vision.
+            </p>
+          </article>
+        </div>
+
+        <!-- Supported Genres & Styles Strip -->
+        <div class="genre-strip reveal-up" aria-label="Supported Video Styles and Genres">
+          <span class="genre-strip-label">STYLES WE DIRECT</span>
+          <div class="genre-list">
+            <span>True Crime &amp; Cybercrime</span>
+            <span>Business &amp; Finance Collapses</span>
+            <span>SaaS &amp; AI Product Launches</span>
+            <span>Tech &amp; Engineering Explainers</span>
+            <span>History, Mystery &amp; Geopolitics</span>
+            <span>Commercial Brand Films</span>
+            <span>4K 16:9 YouTube Masters</span>
+            <span>9:16 Shorts / Reels / TikTok</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Pricing -->
-    <section id="pricing">
+    <!-- PRICING & RUNTIME TIERS -->
+    <section class="section" id="pricing">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal-up">
           <div>
-            <p class="section-label">Transparent Packages</p>
-            <h2 class="section-title">Simple, flat-rate production.</h2>
+            <p class="section-label">03 / Transparent Runtime Pricing</p>
+            <h2 class="section-title">Priced honestly by <em>runtime &amp; 4K render scope</em>.</h2>
           </div>
           <p class="section-desc">
-            No hourly surprises. Start with a free 15-second custom sample of your own video before
-            spending a dollar.
+            A 60-second launch film and a 45-minute 4K documentary require completely different
+            production and Cycles render days. Every tier includes clear runtime limits and realistic
+            delivery schedules.
           </p>
         </div>
 
         <div class="pricing-grid">
-          <div class="price-card">
-            <div>
-              <p class="price-tier">Starter Test</p>
-              <h3>Hook or 3D Short</h3>
-              <p class="price-amount">$150 <span>/ clip</span></p>
-              <p class="price-summary">
-                Ideal for testing 3D motion quality on a 30–60s Reel/Short or upgrading your next
-                video's opening 30-second hook.
-              </p>
-              <ul class="price-list">
-                <li>Up to 60 seconds of custom Blender 3D</li>
-                <li>Synced captions &amp; punchy SFX</li>
-                <li>16:9 or 9:16 delivery in 4K / 1080p</li>
-                <li>48-hour turnaround + 2 revisions</li>
-              </ul>
+          <!-- Tier 1 -->
+          <article class="price-card reveal-up">
+            <div class="price-head">
+              <div class="price-meta-row">
+                <span class="price-tier">Short-Form &amp; Hook</span>
+                <span class="runtime-tag">30 – 60 SEC</span>
+              </div>
+              <h3>3D Hook or Vertical Reel</h3>
+              <p class="price-amount">$250 – $450</p>
+              <p class="price-timeline">Delivery: 2 – 3 days (incl. 4K render)</p>
             </div>
-            <a href="#sample" class="btn btn-secondary" data-select-package="Hook or 3D Short ($150)">Book Starter Clip</a>
+            <p class="price-summary">
+              Ideal for high-impact Reels/Shorts, opening 30-second YouTube retention hooks, or a
+              fast product teaser.
+            </p>
+            <ul class="price-list">
+              <li>30 to 60 sec custom Blender 3D + motion + footage</li>
+              <li>4K UHD or 1080p in 16:9 or 9:16</li>
+              <li>Kinetic captions &amp; punchy SFX sync</li>
+              <li>2 structured revision rounds</li>
+            </ul>
+            <a href="#sample" class="btn btn-secondary" data-select-package="3D Hook / Short (30-60s · $250-$450)">Select Short-Form</a>
+          </article>
+
+          <!-- Tier 2 -->
+          <article class="price-card reveal-up">
+            <div class="price-head">
+              <div class="price-meta-row">
+                <span class="price-tier">Explainer &amp; Mini-Doc</span>
+                <span class="runtime-tag">3 – 8 MIN</span>
+              </div>
+              <h3>SaaS Launch or Mini-Doc</h3>
+              <p class="price-amount">$950 – $1,800</p>
+              <p class="price-timeline">Delivery: 5 – 8 days (incl. 4K render)</p>
+            </div>
+            <p class="price-summary">
+              Complete hybrid production for mid-length YouTube essays, brand case studies, and
+              flagship tech/AI launch films.
+            </p>
+            <ul class="price-list">
+              <li>3 to 8 min full edit (Footage + Motion + Blender 3D)</li>
+              <li>Custom 3D scenes, data charts &amp; UI animations</li>
+              <li>1 bonus 9:16 vertical cutdown + 1 3D Thumbnail</li>
+              <li>Full color grading &amp; sound-synced pacing</li>
+            </ul>
+            <a href="#sample" class="btn btn-secondary" data-select-package="Mini-Doc / Explainer (3-8 min · $950-$1,800)">Select Mini-Doc</a>
+          </article>
+
+          <!-- Tier 3 (Featured) -->
+          <article class="price-card is-featured reveal-up">
+            <div class="price-head">
+              <div class="price-meta-row">
+                <span class="price-tier">Flagship Episode</span>
+                <span class="runtime-tag">10 – 20 MIN</span>
+              </div>
+              <h3>Feature YouTube Documentary</h3>
+              <p class="price-amount">$2,200 – $3,800</p>
+              <p class="price-timeline">Delivery: 10 – 14 days (dedicated multi-day 4K render)</p>
+            </div>
+            <p class="price-summary">
+              Full broadcast-grade documentary production (Fern / MagnatesMedia / Lemmino caliber)
+              with zero visual repetition across every minute.
+            </p>
+            <ul class="price-list">
+              <li>10 to 20 min bespoke Blender 3D + archival footage</li>
+              <li>Custom maps, timelines, forensic &amp; financial visuals</li>
+              <li>Dedicated 4K Cycles rendering &amp; cinema color grade</li>
+              <li>2 native 9:16 Shorts + 2 3D Thumbnails included</li>
+              <li>Priority milestone previews &amp; revisions</li>
+            </ul>
+            <a href="#sample" class="btn btn-primary" data-select-package="Feature Documentary (10-20 min · $2,200-$3,800)">Book Feature Episode</a>
+          </article>
+
+          <!-- Tier 4 -->
+          <article class="price-card reveal-up">
+            <div class="price-head">
+              <div class="price-meta-row">
+                <span class="price-tier">Long-Form Film</span>
+                <span class="runtime-tag">30 – 60 MIN+</span>
+              </div>
+              <h3>Deep-Dive Documentary</h3>
+              <p class="price-amount">$4,500 – $8,500+</p>
+              <p class="price-timeline">Delivery: 2 – 4 weeks (multi-chapter 4K render)</p>
+            </div>
+            <p class="price-summary">
+              For ambitious half-hour and full-hour investigative films requiring multiple 3D
+              environments, deep archival integration, and heavy 4K render cycles.
+            </p>
+            <ul class="price-list">
+              <li>30 to 60+ min multi-chapter cinema production</li>
+              <li>Bespoke channel visual bible &amp; custom 3D worlds</li>
+              <li>Dedicated multi-day 4K Cycles rendering pipeline</li>
+              <li>4 vertical Shorts + 3 3D Thumbnail concepts</li>
+              <li>Custom milestone schedule &amp; retainer discounts</li>
+            </ul>
+            <a href="#sample" class="btn btn-secondary" data-select-package="Long-Form Deep Dive (30-60 min+ · Custom Quote)">Request Custom Quote</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE 4K RUNTIME & BUDGET ESTIMATOR -->
+    <section class="section" id="estimator">
+      <div class="container">
+        <div class="estimator-shell reveal-up">
+          <div class="estimator-controls">
+            <p class="section-label">04 / Interactive Production Calculator</p>
+            <h2 class="section-title">Calculate your exact <em>runtime, budget &amp; 4K timeline</em>.</h2>
+            <p class="estimator-intro">
+              Adjust your target video length, 3D intensity, and output resolution below to see an
+              instant ballpark budget and realistic production + 4K Cycles render schedule.
+            </p>
+
+            <!-- Duration Slider -->
+            <div class="est-group">
+              <div class="est-label-row">
+                <label for="est-minutes">Target Video Duration</label>
+                <span class="est-readout" id="est-minutes-display">12 minutes</span>
+              </div>
+              <input
+                type="range"
+                id="est-minutes"
+                min="1"
+                max="60"
+                step="1"
+                value="12"
+                aria-label="Target Video Duration in Minutes"
+              />
+              <div class="preset-row" role="group" aria-label="Quick duration presets">
+                <button type="button" class="preset-btn" data-mins="1">1 min</button>
+                <button type="button" class="preset-btn" data-mins="5">5 min</button>
+                <button type="button" class="preset-btn is-active" data-mins="12">12 min</button>
+                <button type="button" class="preset-btn" data-mins="30">30 min</button>
+                <button type="button" class="preset-btn" data-mins="60">60 min</button>
+              </div>
+            </div>
+
+            <!-- 3D & Motion Complexity -->
+            <div class="est-group">
+              <span class="est-group-title">Visual Style &amp; 3D Density</span>
+              <div class="seg-grid" id="est-density">
+                <button type="button" class="seg-btn" data-density="hybrid">
+                  <strong>Hybrid Editorial</strong>
+                  <span>Real Footage + Motion + Key 3D</span>
+                </button>
+                <button type="button" class="seg-btn is-active" data-density="heavy3d">
+                  <strong>Heavy 3D Documentary</strong>
+                  <span>Extensive Blender 3D + Archival</span>
+                </button>
+                <button type="button" class="seg-btn" data-density="full3d">
+                  <strong>Full Cinema 3D</strong>
+                  <span>Custom 3D Worlds Throughout</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Resolution -->
+            <div class="est-group">
+              <span class="est-group-title">Master Resolution &amp; Render Pipeline</span>
+              <div class="seg-grid seg-two" id="est-resolution">
+                <button type="button" class="seg-btn" data-res="1080p">
+                  <strong>1080p Full HD</strong>
+                  <span>Faster render turnaround</span>
+                </button>
+                <button type="button" class="seg-btn is-active" data-res="4k">
+                  <strong>4K Cinema UHD</strong>
+                  <span>Includes dedicated multi-day 4K render</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Optional Add-ons -->
+            <div class="est-group">
+              <span class="est-group-title">Custom Add-Ons (Optional)</span>
+              <div class="addon-grid">
+                <label class="addon-check">
+                  <input type="checkbox" value="shorts" data-price="180" data-days="1" />
+                  <span>3× Vertical 9:16 Reels / Shorts (+$180)</span>
+                </label>
+                <label class="addon-check">
+                  <input type="checkbox" value="thumbnails" data-price="120" data-days="0" />
+                  <span>2× Custom 3D Thumbnails (+$120)</span>
+                </label>
+                <label class="addon-check">
+                  <input type="checkbox" value="sound" data-price="160" data-days="1" />
+                  <span>Full Sound Design &amp; SFX Mix (+$160)</span>
+                </label>
+                <label class="addon-check">
+                  <input type="checkbox" value="narration" data-price="200" data-days="1" />
+                  <span>Custom Voiceover / Narration (+$200)</span>
+                </label>
+              </div>
+            </div>
           </div>
 
-          <div class="price-card featured">
-            <div>
-              <p class="price-tier">Most Popular</p>
-              <h3>Full 3D Documentary / Explainer</h3>
-              <p class="price-amount">$650 <span>/ video</span></p>
-              <p class="price-summary">
-                Complete end-to-end 3D motion design edit for an 8–12 minute YouTube documentary,
-                finance case study, or SaaS launch video.
-              </p>
-              <ul class="price-list">
-                <li>Full 8–12 min bespoke Blender 3D visuals</li>
-                <li>Custom 3D charts, maps &amp; document animations</li>
-                <li>2 bonus 9:16 vertical Shorts included</li>
-                <li>2 high-contrast 3D Thumbnail stills included</li>
-                <li>5-day delivery + dedicated revisions</li>
-              </ul>
-            </div>
-            <a href="#sample" class="btn btn-primary" data-select-package="Full 3D Documentary / Explainer ($650)">Start a Full Video</a>
-          </div>
+          <!-- Live Calculation Panel -->
+          <div class="estimator-output">
+            <span class="output-tag">LIVE PRODUCTION ESTIMATE</span>
+            <div class="output-price" id="est-price-range">$2,150 – $2,750</div>
+            <p class="output-sub" id="est-rate-breakdown">~12 min · Heavy 3D Documentary · 4K Cinema UHD</p>
 
-          <div class="price-card">
-            <div>
-              <p class="price-tier">Channel Partner</p>
-              <h3>Monthly Retainer</h3>
-              <p class="price-amount">$1,800 <span>/ month</span></p>
-              <p class="price-summary">
-                For growing channels &amp; SaaS teams publishing weekly who want a signature visual
-                identity on autopilot.
-              </p>
-              <ul class="price-list">
-                <li>4 full 3D long-form videos per month</li>
-                <li>12 native 9:16 Shorts / Reels per month</li>
-                <li>Custom channel Blender Style Bible</li>
-                <li>Priority 72-hour turnaround &amp; Slack/Discord</li>
-              </ul>
-            </div>
-            <a href="#sample" class="btn btn-secondary" data-select-package="Monthly Retainer ($1,800/mo)">Apply for Monthly Slot</a>
+            <dl class="output-metrics">
+              <div>
+                <dt>Estimated Turnaround</dt>
+                <dd id="est-days">10 – 13 days</dd>
+              </div>
+              <div>
+                <dt>4K Cycles Render Window</dt>
+                <dd id="est-render-days">~2.5 – 3.5 days dedicated rendering</dd>
+              </div>
+              <div>
+                <dt>Included Layers</dt>
+                <dd>Real Footage · Blender 3D · Motion Design</dd>
+              </div>
+              <div>
+                <dt>Payment Structure</dt>
+                <dd>50% start deposit · 50% on final master</dd>
+              </div>
+            </dl>
+
+            <button type="button" class="btn btn-primary btn-block" id="apply-estimate-btn">
+              Load Estimate Into Project Brief ↓
+            </button>
+            <p class="output-footnote">
+              Not sure yet? Test the craft risk-free with a <strong>free 15-second custom sample</strong> first.
+            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Free 15s Sample / Contact -->
-    <section id="sample">
+    <!-- FREE 15S SAMPLE / CONTACT -->
+    <section class="section" id="sample">
       <div class="container">
-        <div class="contact-layout">
+        <div class="contact-layout reveal-up">
           <div class="contact-copy">
-            <p class="section-label">Zero-Risk Proof</p>
-            <h2 class="section-title">Get a free 15-second 3D sample of your own video.</h2>
+            <p class="section-label">05 / Zero-Risk Proof</p>
+            <h2 class="section-title">Start with a <em>free 15-second</em> 3D sample of your own video.</h2>
             <p>
-              Send me a link to one of your recent videos (or a product pitch). Within 48 hours I'll
-              re-animate 15 seconds in Blender 3D so you can judge the quality on your own content
-              before we ever discuss a contract.
+              Send a link to your channel, script excerpt, or product pitch. Within 48 hours I'll
+              direct and render 15 seconds in Blender 3D + motion graphics specifically for your
+              brand—so you can judge the quality before committing a single dollar.
             </p>
             <div class="direct-box">
-              <span>Direct email</span>
+              <span class="direct-label">DIRECT STUDIO EMAIL</span>
               <a class="direct-email" href="mailto:ahmedabida107@gmail.com">ahmedabida107@gmail.com</a>
-              <span>Typical reply time: under 12 hours (CET / US Eastern overlap).</span>
+              <span class="direct-note">Typical response under 12 hours · Worldwide remote (CET / US Eastern overlap)</span>
             </div>
           </div>
 
@@ -392,12 +737,14 @@
                 <input id="client-name" name="name" type="text" placeholder="Alex Rivera" required />
               </div>
               <div class="field">
-                <label for="client-package">Package Interest</label>
+                <label for="client-package">Scope / Package</label>
                 <select id="client-package" name="package">
                   <option value="Free 15s Custom Sample">Free 15s Custom Sample</option>
-                  <option value="Hook or 3D Short ($150)">Hook or 3D Short ($150)</option>
-                  <option value="Full 3D Documentary / Explainer ($650)">Full 3D Documentary / Explainer ($650)</option>
-                  <option value="Monthly Retainer ($1,800/mo)">Monthly Retainer ($1,800/mo)</option>
+                  <option value="3D Hook / Short (30-60s · $250-$450)">3D Hook / Short (30–60s · $250–$450)</option>
+                  <option value="Mini-Doc / Explainer (3-8 min · $950-$1,800)">Mini-Doc / Explainer (3–8 min · $950–$1,800)</option>
+                  <option value="Feature Documentary (10-20 min · $2,200-$3,800)">Feature Documentary (10–20 min · $2,200–$3,800)</option>
+                  <option value="Long-Form Deep Dive (30-60 min+ · Custom Quote)">Long-Form Deep Dive (30–60 min+ · Custom Quote)</option>
+                  <option value="Custom Calculator Estimate">Custom Calculator Estimate</option>
                 </select>
               </div>
             </div>
@@ -408,11 +755,11 @@
             </div>
 
             <div class="field">
-              <label for="project-notes">Video link or project details</label>
+              <label for="project-notes">Target runtime, style reference, or video link</label>
               <textarea
                 id="project-notes"
                 name="notes"
-                placeholder="Paste a video URL (and which 15 seconds you'd like re-animated) or tell me about your upcoming launch..."
+                placeholder="Tell me your target video duration, desired style (e.g. Fern / MagnatesMedia / SaaS launch), resolution (1080p or 4K), and any custom elements you want..."
               ></textarea>
             </div>
 
@@ -427,9 +774,10 @@
     </section>
   </main>
 
+  <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>© 2026 Ahmed Abida · Abida 3D Motion Studio</span>
+      <span>© 2026 Ahmed Abida · ABIDA.3D Cinema &amp; Motion Studio</span>
       <div class="footer-links">
         <a href="https://youtube.com/@insolvent108" target="_blank" rel="noopener">INSOLVENT</a>
         <a href="https://youtube.com/@verion.st0ry" target="_blank" rel="noopener">VERION STORY</a>
@@ -439,6 +787,34 @@
     </div>
   </footer>
 
+  <!-- Blender Cinema Timeline Scrubber Bar -->
+  <div class="timeline-bar" aria-hidden="true">
+    <div class="timeline-progress" id="timeline-progress"></div>
+    <div class="timeline-readout">
+      <span id="timeline-frame">FRAME 0001 / 0600</span>
+      <span>24 FPS · BLENDER CYCLES 4K</span>
+    </div>
+  </div>
+
+  <!-- Cinema Lightbox Modal for YouTube Playback -->
+  <div class="cinema-modal" id="cinema-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="cinema-backdrop" data-close-modal></div>
+    <div class="cinema-dialog">
+      <div class="cinema-header">
+        <div>
+          <span class="cinema-channel" id="modal-channel">CHANNEL</span>
+          <h3 id="modal-title">Video Title</h3>
+        </div>
+        <div class="cinema-header-actions">
+          <a id="modal-external" href="#" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Watch on YouTube ↗</a>
+          <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close video player">✕</button>
+        </div>
+      </div>
+      <div class="cinema-player-wrap" id="modal-player-wrap"></div>
+    </div>
+  </div>
+
+  <script type="module" src="scene3d.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
